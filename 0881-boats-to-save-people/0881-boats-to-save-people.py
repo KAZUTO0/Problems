@@ -2,15 +2,13 @@ class Solution:
     def numRescueBoats(self, x: list[int], t: int) -> int:
         l,r = 0,len(x) - 1
         x.sort()
-        res = []
-        while l<r:
+        b=0
+        while l<=r:
             if x[l]+x[r] <= t:
-                res.append([x[l], x[r]])
                 l+=1
-                r-=1
-            else:
-                r-=1
-        return len(x)-len(res)
+            r-=1
+            b+=1
+        return b
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
